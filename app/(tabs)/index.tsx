@@ -1,31 +1,90 @@
-import { StyleSheet } from 'react-native';
+import React from 'react';
+import { StyleSheet, ScrollView, View, Text } from 'react-native';
+import { useMission } from '../../context/MissionContext';
+import { MetricCard } from '../../components/MetricCard';
+import { AlertBanner } from '../../components/AlertBanner';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+export default function DashboardScreen() {
+  const { missionData, alerts } = useMission();
 
-export default function TabOneScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tab One</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/(tabs)/index.tsx" />
-    </View>
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <Text style={styles.title}>MISSION TELEMETRY</Text>
+      
+      <AlertBanner alerts={alerts} />
+
+      <View style={styles.grid}>
+        <MetricCard 
+          label="Energy" 
+          value={missionData.energy} 
+          unit="%" 
+          isCritical={missionData.energy < 20} 
+        />
+        <MetricCard 
+          label="Comms" 
+          value={missionData.comms} 
+          unit="%" 
+          isCritical={missionData.comms < 30} 
+        />
+        <MetricCard 
+          label="Stability" 
+          value={missionData.orbitalStability} 
+          unit="%" 
+          isCritical={missionData.orbitalStability < 50} 
+        />
+        <MetricCard 
+          label="Sensors" 
+          value={missionData.sensorsStatus} 
+          isCritical={missionData.sensorsStatus.toLowerCase() === 'critical'} 
+        />
+      </View>
+
+      <View style={styles.systemStatus}>
+        <Text style={styles.statusTitle}>SYSTEM STATUS: OPERATIONAL</Text>
+        <Text style={styles.timestamp}>LAST UPDATE: {new Date().toLocaleTimeString()}</Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#000',
+  },
+  content: {
+    padding: 20,
+    paddingTop: 60,
   },
   title: {
-    fontSize: 20,
+    fontSize: 28,
+    fontWeight: '900',
+    color: '#fff',
+    marginBottom: 20,
+    fontFamily: 'SpaceMono',
+    letterSpacing: 2,
+  },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+  },
+  systemStatus: {
+    marginTop: 30,
+    padding: 15,
+    backgroundColor: '#0a0a0a',
+    borderRadius: 4,
+    borderLeftWidth: 3,
+    borderLeftColor: '#00ffff',
+  },
+  statusTitle: {
+    color: '#00ffff',
+    fontSize: 14,
     fontWeight: 'bold',
   },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+  timestamp: {
+    color: '#444',
+    fontSize: 12,
+    marginTop: 5,
   },
 });
