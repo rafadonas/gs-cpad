@@ -18,9 +18,8 @@ Este aplicativo simula uma central de monitoramento de missões espaciais, permi
 - **AsyncStorage** (Persistência)
 
 ## Integrantes
-- Nome Completo 1 - RM
-- Nome Completo 2 - RM
-- Nome Completo 3 - RM
+- Rafael do Nascimento Silva – RM: 566263
+- Guilherme Morais de Assis - RM: 564198
 
 ## Como Executar
 1. Instale as dependências: `npm install`
